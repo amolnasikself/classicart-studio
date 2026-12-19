@@ -32,6 +32,17 @@
  */
 
 @theme inline {
+  --font-sans: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-red: var(--brand-red);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-green: var(--brand-green);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-teal: var(--brand-teal);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-paper: var(--paper);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -75,39 +86,50 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  /* Classicart visiting card: off-white card stock, charcoal type, the four logo colours and the stripe band */
+  --radius: 0.375rem;
+  --brand-red: oklch(0.58 0.225 27);
+  --brand-yellow: oklch(0.79 0.16 80);
+  --brand-green: oklch(0.62 0.17 150);
+  --brand-blue: oklch(0.45 0.14 255);
+  --brand-purple: oklch(0.52 0.16 320);
+  --brand-teal: oklch(0.72 0.1 190);
+  --ink: oklch(0.27 0.012 270);
+  --ink-foreground: oklch(0.98 0.004 100);
+  --paper: oklch(0.965 0.006 100);
+  --background: oklch(0.992 0.003 100);
+  --foreground: var(--ink);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: var(--ink);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --primary: var(--brand-red);
+  --primary-foreground: oklch(0.99 0.003 100);
+  --secondary: var(--paper);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper);
+  --muted-foreground: oklch(0.47 0.012 270);
+  --accent: oklch(0.95 0.03 80);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.55 0.23 25);
+  --destructive-foreground: oklch(0.99 0.003 100);
+  --border: oklch(0.9 0.006 100);
+  --input: oklch(0.86 0.008 100);
+  --ring: var(--brand-blue);
+  --chart-1: var(--brand-red);
+  --chart-2: var(--brand-yellow);
+  --chart-3: var(--brand-green);
+  --chart-4: var(--brand-blue);
+  --chart-5: var(--brand-purple);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand-red);
+  --sidebar-primary-foreground: oklch(0.99 0.003 100);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --shadow-card: 0 18px 40px -22px color-mix(in oklab, var(--ink) 45%, transparent);
 }
 
 .dark {
@@ -154,5 +176,60 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
   }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Thin six-colour rule, as on the edge of the card */
+@utility stripe-line {
+  background-image: linear-gradient(
+    to right,
+    var(--brand-red) 0 16.66%,
+    var(--brand-yellow) 16.66% 33.33%,
+    var(--brand-green) 33.33% 50%,
+    var(--brand-teal) 50% 66.66%,
+    var(--brand-blue) 66.66% 83.33%,
+    var(--brand-purple) 83.33% 100%
+  );
+}
+
+/* The card's stacked "barcode" of coloured stripes */
+@utility stripe-band {
+  background-color: var(--background);
+  background-image: linear-gradient(
+    to bottom,
+    var(--brand-yellow) 0 7%,
+    transparent 7% 9%,
+    var(--brand-teal) 9% 15%,
+    transparent 15% 16.5%,
+    var(--brand-green) 16.5% 26%,
+    transparent 26% 27.5%,
+    var(--brand-blue) 27.5% 31%,
+    transparent 31% 33%,
+    var(--brand-blue) 33% 44%,
+    transparent 44% 45.5%,
+    var(--brand-purple) 45.5% 58%,
+    transparent 58% 60%,
+    var(--brand-purple) 60% 63%,
+    transparent 63% 65%,
+    var(--brand-red) 65% 78%,
+    transparent 78% 79.5%,
+    var(--brand-red) 79.5% 84%,
+    transparent 84% 86%,
+    var(--brand-yellow) 86% 92%,
+    transparent 92% 94%,
+    var(--brand-yellow) 94% 100%
+  );
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
 }

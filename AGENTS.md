@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Business details, product list and nav live in `src/lib/site.ts`; pages and the enquiry form read from it. Why: one place to change contact info or products.
+- Shared site pieces (header, footer, enquiry form) live in `src/components/site/`; header and footer wrap `<Outlet />` in `__root.tsx`.
+- The enquiry form submits through `src/lib/inquiries.functions.ts` (stores in `inquiries`, then `notifyOwner`); its rules are in `src/lib/inquiry.schema.ts`, shared by browser and server.

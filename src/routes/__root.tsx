@@ -10,6 +10,13 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { Phone } from "lucide-react";
+
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { Toaster } from "@/components/ui/sonner";
+import { BUSINESS } from "@/lib/site";
+
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -81,21 +88,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Classicart Nashik | Wallpapers, Gold Foil, Printing & Signage" },
+      {
+        name: "description",
+        content:
+          "Classicart, Nashik: jointless and customized wallpapers, gold foil, UV and solvent printing, canvas and LED frames, LED signages, CNC and laser cutting.",
+      },
+      { name: "author", content: "Classicart" },
+      { property: "og:title", content: "Classicart Nashik | Wallpapers, Gold Foil, Printing & Signage" },
+      {
+        property: "og:description",
+        content: "Jointless wallpapers, gold foil, printing, signage and cutting, made to order in Nashik.",
+      },
+      { property: "og:site_name", content: "Classicart" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Mulish:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +144,21 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="flex min-h-screen flex-col">
+        <Header />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
+      <a
+        href={BUSINESS.phones[0].href}
+        aria-label={`Call Classicart on ${BUSINESS.phones[0].label}`}
+        className="fixed bottom-5 right-5 z-40 flex size-14 items-center justify-center rounded-full bg-brand-green text-primary-foreground shadow-card transition-transform hover:scale-105"
+      >
+        <Phone className="size-6" />
+      </a>
+      <Toaster position="top-center" />
     </QueryClientProvider>
   );
 }
